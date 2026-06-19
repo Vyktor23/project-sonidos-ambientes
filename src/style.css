@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 font-sans text-slate-800 antialiased transition-colors duration-300;
+    @apply dark:bg-[#070b10] dark:text-slate-100;
+  }
+
+  ::selection {
+    @apply bg-sound-500/30;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/30 bg-white/65 shadow-xl shadow-slate-900/[0.04] backdrop-blur-xl;
+    @apply dark:border-white/[0.06] dark:bg-slate-900/55 dark:shadow-black/25;
+  }
+
+  .sound-card {
+    @apply backdrop-blur-sm;
+  }
+
+  .sound-slider {
+    @apply h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-200/90 dark:bg-slate-700/90;
+    touch-action: manipulation;
+  }
+
+  .sound-slider::-webkit-slider-thumb {
+    @apply h-[18px] w-[18px] cursor-pointer appearance-none rounded-full border-2 border-white bg-sound-500 shadow-md shadow-sound-500/40 transition-transform;
+    @apply hover:scale-110 active:scale-95;
+  }
+
+  .sound-slider::-moz-range-thumb {
+    @apply h-[18px] w-[18px] cursor-pointer rounded-full border-2 border-white bg-sound-500 shadow-md shadow-sound-500/40;
+  }
+
+  .sound-slider::-webkit-slider-runnable-track {
+    @apply rounded-full;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
